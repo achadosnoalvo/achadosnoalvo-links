@@ -344,39 +344,77 @@
         font-size: 1.05rem;
         font-weight: 800;
       }
-      .help-stores { display: grid; gap: 12px; }
-      .help-store {
-        border: 1.5px solid var(--line);
-        border-radius: 16px;
-        padding: 14px 16px;
-        background: var(--surface);
-      }
-      .help-store-name {
-        margin: 0 0 4px;
-        font-weight: 800;
-        font-size: 1.02rem;
-      }
-      .help-steps {
+      .track-text {
         margin: 0 0 12px;
         color: var(--ink-soft);
-        font-size: 0.95rem;
       }
-      .help-open {
-        display: inline-flex;
-        align-items: center;
-        min-height: 2rem;
-        padding: 8px 16px;
+      .track-form {
+        display: flex;
+        gap: 8px;
+      }
+      .track-input {
+        flex: 1;
+        min-width: 0;
+        font: inherit;
+        font-size: 1rem;
+        padding: 12px 16px;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .track-input::placeholder { color: var(--ink-soft); }
+      .track-input:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 2px;
+        border-color: var(--red);
+      }
+      .track-btn {
+        flex: none;
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.98rem;
+        padding: 12px 22px;
+        border: none;
         border-radius: 999px;
         background: var(--red);
         color: #ffffff;
-        font-weight: 700;
-        font-size: 0.92rem;
-        text-decoration: none;
+        cursor: pointer;
       }
-      .help-open:hover { background: var(--red-dark); }
-      .help-open:focus-visible {
+      .track-btn:hover { background: var(--red-dark); }
+      .track-btn:focus-visible {
         outline: 2px solid var(--red);
         outline-offset: 2px;
+      }
+      .track-msg {
+        margin: 10px 0 0;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--red-dark);
+      }
+      @media (prefers-color-scheme: dark) {
+        .track-msg { color: var(--red); }
+      }
+      .track-msg[hidden] { display: none; }
+      .track-stores {
+        margin: 16px 0 0;
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+      }
+      .track-stores a {
+        color: var(--red);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .track-stores a:hover { text-decoration: underline; }
+      .track-stores a:focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 2px;
+      }
+      .track-note {
+        margin: 10px 0 0;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
       }
       .help-text {
         margin: 0 0 12px;
@@ -653,28 +691,14 @@
         <p class="help-intro">Comprou por um dos nossos links? A compra é feita direto na loja — é lá que fica o seu pedido. A gente mostra o caminho.</p>
 
         <h3 class="help-sub">Rastrear meu pedido</h3>
-        <div class="help-stores">
-          <div class="help-store">
-            <p class="help-store-name">Shopee</p>
-            <p class="help-steps">No app: toque em Eu → Minhas Compras → A Receber e abra o pedido para ver o status e o rastreio.</p>
-            <a class="help-open" href="https://shopee.com.br" target="_blank" rel="noopener noreferrer">Abrir a loja</a>
-          </div>
-          <div class="help-store">
-            <p class="help-store-name">Magalu</p>
-            <p class="help-steps">Entre na sua conta, abra Meus pedidos, escolha a compra e toque em Detalhes da entrega.</p>
-            <a class="help-open" href="https://www.magazineluiza.com.br" target="_blank" rel="noopener noreferrer">Abrir a loja</a>
-          </div>
-          <div class="help-store">
-            <p class="help-store-name">Mercado Livre</p>
-            <p class="help-steps">Entre na sua conta, abra Minhas compras, escolha o pedido e toque em Detalhe do envio.</p>
-            <a class="help-open" href="https://www.mercadolivre.com.br" target="_blank" rel="noopener noreferrer">Abrir a loja</a>
-          </div>
-          <div class="help-store">
-            <p class="help-store-name">AliExpress</p>
-            <p class="help-steps">Entre na sua conta, abra Meus pedidos, escolha a compra e toque em Rastrear pedido. Quando o pacote chegar ao Brasil, o código também pode ser consultado nos Correios.</p>
-            <a class="help-open" href="https://www.aliexpress.com" target="_blank" rel="noopener noreferrer">Abrir a loja</a>
-          </div>
-        </div>
+        <p class="track-text">O código de rastreio fica dentro do seu pedido, na loja onde você comprou. Cole ele aqui que a gente te leva ao rastreio certo:</p>
+        <form class="track-form" id="track-form" novalidate>
+          <input class="track-input" id="track-input" type="text" placeholder="Cole seu código de rastreio" aria-label="Código de rastreio" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          <button class="track-btn" type="submit">Rastrear</button>
+        </form>
+        <p class="track-msg" id="track-msg" role="alert" hidden>Não reconheci esse código. Se for o número do pedido, ele só aparece dentro da sua conta na loja onde você comprou — use os links abaixo.</p>
+        <p class="track-stores">Acompanhar pela loja: <a href="https://shopee.com.br" target="_blank" rel="noopener noreferrer">Shopee</a> · <a href="https://www.magazineluiza.com.br" target="_blank" rel="noopener noreferrer">Magalu</a> · <a href="https://www.mercadolivre.com.br" target="_blank" rel="noopener noreferrer">Mercado Livre</a> · <a href="https://www.aliexpress.com" target="_blank" rel="noopener noreferrer">AliExpress</a></p>
+        <p class="track-note">Algumas entregas são feitas por transportadora própria da loja (como Shopee Xpress e Mercado Envios) e só mostram o status dentro da sua conta na loja.</p>
 
         <h3 class="help-sub">Fale com a gente</h3>
         <p class="help-text">Dúvida sobre um link ou uma oferta é com a gente: chama no e-mail achadosnoalvooficial@gmail.com ou no Instagram. Já troca, defeito, atraso ou reembolso são resolvidos pela loja onde a compra foi feita — é ela que vende, cobra e entrega.</p>
@@ -785,6 +809,32 @@
         });
 
         apply();
+      })();
+    </script>
+    <script>
+      (function () {
+        var form = document.getElementById("track-form");
+        var input = document.getElementById("track-input");
+        var msg = document.getElementById("track-msg");
+        if (!form || !input || !msg) return;
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var code = (input.value || "").toUpperCase().replace(/\s+/g, "");
+          var upuCode = /^[A-Z]{2}\d{9}[A-Z]{2}$/.test(code);
+          var longCode = /^[A-Z0-9-]{8,}$/.test(code) && /[A-Z]/.test(code) && /\d/.test(code);
+          if (upuCode || longCode) {
+            msg.hidden = true;
+            window.open("https://t.17track.net/en#nums=" + encodeURIComponent(code), "_blank", "noopener");
+          } else {
+            msg.hidden = false;
+            input.focus();
+          }
+        });
+
+        input.addEventListener("input", function () {
+          msg.hidden = true;
+        });
       })();
     </script>
   </body>
