@@ -955,6 +955,12 @@
         });
 
         search.addEventListener("input", function () {
+          if (search.value.trim() !== "" && activeFilter !== "todos") {
+            activeFilter = "todos";
+            Array.prototype.forEach.call(chips, function (c) {
+              c.setAttribute("aria-pressed", c.getAttribute("data-filter") === "todos" ? "true" : "false");
+            });
+          }
           expanded = false;
           apply();
         });
