@@ -1041,5 +1041,48 @@
         });
       })();
     </script>
+    <script>
+      /* D7 - rastreio por superficie (n. 295, GOV2 31/12/2026). Origens validas: grupo|bio|story|dm.
+         Entrada: ?src=<origem> na URL da vitrine. Sem origem valida na URL, usa a da sessao.
+         Sem nenhuma, marca "sem-origem" (nenhum modelo gera esse link; ele so mede o vazamento).
+         Todo clique em produto sai decorado: utm_source=<origem>&utm_medium=vitrine&utm_campaign=achados-d7 */
+      (function () {
+        var VALID = { grupo: 1, bio: 1, story: 1, dm: 1 };
+        var ALIAS = { fala_rio: "grupo", fala_rio_rj1: "grupo", stories: "story", whatsapp: "grupo" };
+        function norm(v) {
+          if (!v) return null;
+          v = String(v).toLowerCase().trim();
+          if (ALIAS[v]) return ALIAS[v];
+          return VALID[v] ? v : null;
+        }
+        var src = null;
+        try {
+          src = norm(new URL(window.location.href).searchParams.get("src"));
+          if (src) { try { window.sessionStorage.setItem("achados_src", src); } catch (e) {} }
+          if (!src) { try { src = norm(window.sessionStorage.getItem("achados_src")); } catch (e) {} }
+        } catch (e) {}
+        if (!src) src = "sem-origem";
+        function decorate(href) {
+          try {
+            var u = new URL(href, window.location.href);
+            if (!/^https?:$/.test(u.protocol)) return href;
+            if (!u.searchParams.get("utm_source")) u.searchParams.set("utm_source", src);
+            if (!u.searchParams.get("utm_medium")) u.searchParams.set("utm_medium", "vitrine");
+            if (!u.searchParams.get("utm_campaign")) u.searchParams.set("utm_campaign", "achados-d7");
+            return u.toString();
+          } catch (e) { return href; }
+        }
+        var links = document.querySelectorAll("a.product, a.mini-card");
+        var n = 0;
+        Array.prototype.forEach.call(links, function (a) {
+          var href = a.getAttribute("href");
+          if (!href || !/^https?:/.test(href)) return;
+          a.setAttribute("href", decorate(href));
+          a.setAttribute("data-src", src);
+          n++;
+        });
+        window.__achadosD7 = { src: src, decorated: n };
+      })();
+    </script>
   </body>
 </html>
